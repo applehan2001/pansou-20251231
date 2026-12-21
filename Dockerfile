@@ -25,7 +25,7 @@ ARG BUILD_DATE=unknown
 ARG VCS_REF=unknown
 
 # 这是 buildx 自动传入的目标平台架构参数，例如 amd64, arm64
-ARG TARGETARCH
+ARG TARGETARCH=amd64
 
 # 构建应用
 # Go 语言原生支持交叉编译，这里会根据传入的 TARGETARCH 编译出对应平台的可执行文件
