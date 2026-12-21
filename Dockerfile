@@ -1,6 +1,9 @@
 # 构建阶段
 # 使用 --platform=$BUILDPLATFORM 确保构建器始终在运行 Actions 的机器的原生架构上运行 (通常是 linux/amd64)
 # $BUILDPLATFORM 是 buildx 自动提供的变量
+# 关键：在第一个 FROM 之前声明全局 ARG
+ARG BUILDPLATFORM
+ARG TARGETPLATFORM
 FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS builder
 
 # 安装构建依赖
