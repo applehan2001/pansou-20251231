@@ -92,6 +92,10 @@ func AuthMiddleware() gin.HandlerFunc {
 
 		// 检查当前路径是否是公开接口
 		path := c.Request.URL.Path
+		if path == "/" { // 静态搜索首页公开，搜索接口仍走认证
+			c.Next()
+			return
+		}
 		for _, p := range publicPaths {
 			if strings.HasPrefix(path, p) {
 				c.Next()
