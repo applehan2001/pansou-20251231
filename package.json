@@ -1,0 +1,11 @@
+{
+  "name": "pansou",
+  "version": "1.0.0",
+  "private": true,
+  "description": "网盘资源搜索API服务（Go）。此 package.json 仅为 Prisma Compute 部署入口：build 编译 Go 二进制，start 启动它。",
+  "packageManager": "npm@11.19.1",
+  "scripts": {
+    "build": "bun scripts/build.mjs",
+    "start": "bun scripts/start.mjs"
+  }
+}
