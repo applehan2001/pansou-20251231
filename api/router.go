@@ -1,12 +1,18 @@
 package api
 
 import (
+	_ "embed"
+	"net/http"
+
 	"github.com/gin-gonic/gin"
 	"pansou/config"
 	"pansou/plugin"
 	"pansou/service"
 	"pansou/util"
 )
+
+//go:embed web/index.html
+var indexHTML string
 
 // SetupRouter 设置路由
 func SetupRouter(searchService *service.SearchService) *gin.Engine {
@@ -24,6 +30,11 @@ func SetupRouter(searchService *service.SearchService) *gin.Engine {
 	r.Use(LoggerMiddleware())
 	r.Use(util.GzipMiddleware()) // 添加压缩中间件
 	r.Use(AuthMiddleware())      // 添加认证中间件
+
+	// 轻量搜索首页（纯静态 HTML，搜索仍走 /api/search）
+	r.GET("/", func(c *gin.Context) {
+		c.Data(http.StatusOK, "text/html; charset=utf-8", []byte(indexHTML))
+	})
 
 	// 定义API路由组
 	api := r.Group("/api")
